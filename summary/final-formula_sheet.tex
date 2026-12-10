@@ -1,0 +1,99 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.4in,top=0.35in,bottom=0.35in]{geometry}
+\usepackage{amsmath,amssymb,multicol,enumitem,booktabs}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
+\setlength{\columnsep}{0.25in}\setlength{\columnseprule}{0.3pt}
+\setlist[itemize]{leftmargin=1.1em,itemsep=0.8pt,topsep=0.5pt,parsep=0pt}
+\newcommand{\sect}[1]{\par\vspace{2pt}{\large\bfseries #1}\par\vspace{1pt}\hrule\vspace{3pt}}
+\newcommand{\rr}{\text{Reject } H_0 \text{ if }}
+\begin{document}
+\textbf{Formula Sheet}\hfill\textbf{Math 4720 / MSSC 5720}\hfill\textbf{Final Exam (Chapters 7, 8, 10, 11)}
+\vspace{2pt}\hrule height 0.8pt\vspace{4pt}
+
+\raggedcolumns
+\begin{multicols}{2}
+\sect{Ch.\,7: Inferences about variances}
+\begin{itemize}
+\item \textbf{One variance} (normal population), $df=n-1$:
+\[\chi^2=\frac{(n-1)s^2}{\sigma_0^2}\]
+$H_a:\sigma^2>\sigma_0^2$: $\rr \chi^2>\chi^2_{U,\alpha}$;\quad
+$H_a:\sigma^2<\sigma_0^2$: $\rr \chi^2<\chi^2_{L,\alpha}$;\\
+$H_a:\sigma^2\neq\sigma_0^2$: $\rr \chi^2<\chi^2_{L,\alpha/2}$ or $\chi^2>\chi^2_{U,\alpha/2}$.
+\item \textbf{CI for $\sigma^2$}:\ \ $\dfrac{(n-1)s^2}{\chi^2_U}<\sigma^2<\dfrac{(n-1)s^2}{\chi^2_L}$,\ \ $\chi^2_U=\chi^2_{\alpha/2}$, $\chi^2_L=\chi^2_{1-\alpha/2}$. Take square roots for $\sigma$.
+\item \textbf{Two variances} (independent normal samples):
+$F=\dfrac{s_1^2}{s_2^2}$, $df_1=n_1-1$, $df_2=n_2-1$.\\
+$H_a:\sigma_1^2>\sigma_2^2$: $\rr F\ge F_{\alpha,df_1,df_2}$;\\
+$H_a:\sigma_1^2\neq\sigma_2^2$: $\rr F\le F_{1-\alpha/2,df_1,df_2}$ or $F\ge F_{\alpha/2,df_1,df_2}$,\quad
+$F_{1-\alpha,df_1,df_2}=1/F_{\alpha,df_2,df_1}$.
+\item \textbf{CI for $\sigma_1^2/\sigma_2^2$}:\ \ $\dfrac{s_1^2}{s_2^2}F_{L}\le\dfrac{\sigma_1^2}{\sigma_2^2}\le\dfrac{s_1^2}{s_2^2}F_{U}$,\\
+$F_U=F_{\alpha/2,df_2,df_1}$,\ \ $F_L=1/F_{\alpha/2,df_1,df_2}$.
+\item \textbf{$t\ge2$ variances}: $H_0:\sigma_1^2=\cdots=\sigma_t^2$. Use the Brown--Forsythe--Levene (BFL) test (robust to non-normality); read the p-value from output.
+\end{itemize}
+
+\sect{Ch.\,8: One-way analysis of variance}
+\begin{itemize}
+\item Model: $y_{ij}=\mu+\tau_i+\varepsilon_{ij}$, $\varepsilon_{ij}\overset{iid}{\sim}N(0,\sigma^2_\varepsilon)$;\ $t$ groups, $N=\sum n_i$.\\
+$H_0:\mu_1=\cdots=\mu_t$ vs.\ $H_a$: at least one $\mu_i$ differs.
+\item $SSB=\sum_i n_i(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2$,\quad
+$SSW=\sum_i\sum_j(y_{ij}-\bar y_{i\cdot})^2=\sum_i(n_i-1)s_i^2$,\\
+$TSS=\sum_i\sum_j(y_{ij}-\bar y_{\cdot\cdot})^2=SSB+SSW$.
+\end{itemize}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lcccc}\toprule
+Source&df&SS&MS&F\\\midrule
+Between&$t-1$&$SSB$&$s_B^2=\frac{SSB}{t-1}$&$F=\frac{s_B^2}{s_W^2}$\\
+Within (error)&$N-t$&$SSW$&$s_W^2=\frac{SSW}{N-t}$&\\
+Total&$N-1$&$TSS$&&\\\bottomrule
+\end{tabular}\end{center}
+\begin{itemize}
+\item $\rr F>F_{\alpha,\,t-1,\,N-t}$.\quad Pooled SD: $s_W=\sqrt{s_W^2}$.
+\item Assumptions: independence; normality (normal plot of residuals); equal variances (BFL test, residuals vs.\ fitted).
+\item Non-normal data: Kruskal--Wallis test (rank-based).
+\item Variance-stabilizing transformations:\\
+$\sigma^2\propto\mu$ (counts): $y^*=\sqrt{y}$\ (or $\sqrt{y+.375}$);\quad
+$\sigma\propto\mu$: $y^*=\ln(y)$\ (or $\ln(y+1)$);\\
+$\sigma^2\propto\pi(1-\pi)$ (proportions): $y^*=\arcsin\sqrt{y}$.
+\end{itemize}
+\begin{itemize}
+\item \textbf{Two-way ANOVA} (factors $A$, $B$): $y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\varepsilon_{ijk}$. Each effect is tested with $F=MS_{\text{effect}}/MSE$; test the interaction $AB$ first, and interpret main effects only if it is not significant.
+\end{itemize}
+
+\columnbreak
+\sect{Ch.\,10: Categorical data}
+\begin{itemize}
+\item \textbf{One proportion}: $\hat\pi=y/n$,\ \ $\hat\sigma_{\hat\pi}=\sqrt{\hat\pi(1-\hat\pi)/n}$.\\
+CI: $\hat\pi\pm z_{\alpha/2}\hat\sigma_{\hat\pi}$ \ (needs $n\hat\pi\ge5$, $n(1-\hat\pi)\ge5$).\\
+Test $H_0:\pi=\pi_0$: \ $z=\dfrac{\hat\pi-\pi_0}{\sqrt{\pi_0(1-\pi_0)/n}}$ \ (needs $n\pi_0\ge5$, $n(1-\pi_0)\ge5$).\\
+Sample size: $n=\dfrac{z_{\alpha/2}^2\,\pi(1-\pi)}{E^2}$ \ (use $\pi=0.5$ if unknown).
+\item \textbf{Two proportions} (independent samples):\\
+$\hat\sigma_{\hat\pi_1-\hat\pi_2}=\sqrt{\dfrac{\hat\pi_1(1-\hat\pi_1)}{n_1}+\dfrac{\hat\pi_2(1-\hat\pi_2)}{n_2}}$.\\
+CI: $(\hat\pi_1-\hat\pi_2)\pm z_{\alpha/2}\,\hat\sigma_{\hat\pi_1-\hat\pi_2}$.\\
+Test $H_0:\pi_1=\pi_2$: \ $z=\dfrac{\hat\pi_1-\hat\pi_2}{\hat\sigma_{\hat\pi_1-\hat\pi_2}}$;\ \ pooled version uses
+$\hat\pi=\dfrac{y_1+y_2}{n_1+n_2}$ and $\sqrt{\hat\pi(1-\hat\pi)\big(\tfrac{1}{n_1}+\tfrac{1}{n_2}\big)}$.
+\item \textbf{Goodness of fit} (one variable, $k$ categories):\\
+$H_0:\pi_i=\pi_{i0}$ for all $i$;\ \ $E_i=n\pi_{i0}$;\\
+$\chi^2=\displaystyle\sum_{i=1}^k\frac{(n_i-E_i)^2}{E_i}$,\ \ $df=k-1$;\ \ $\rr \chi^2>\chi^2_{\alpha}(df)$.
+\item \textbf{Test of independence} ($r\times c$ table):\\
+$H_0$: the two variables are independent;\ \ $\hat E_{ij}=\dfrac{(\text{row } i\text{ total})(\text{column } j\text{ total})}{n}$;\\
+$\chi^2=\displaystyle\sum_{i,j}\frac{(n_{ij}-\hat E_{ij})^2}{\hat E_{ij}}$,\ \ $df=(r-1)(c-1)$;\ \ $\rr \chi^2>\chi^2_{\alpha}(df)$.
+\item Chi-square tests require all (or nearly all) $E\ge5$.
+\end{itemize}
+
+\sect{Ch.\,11: Simple linear regression}
+\begin{itemize}
+\item Model: $y=\beta_0+\beta_1x+\varepsilon$, $\varepsilon\overset{iid}{\sim}N(0,\sigma^2_\varepsilon)$.
+\item $S_{xx}=\sum(x_i-\bar x)^2$,\ \ $S_{xy}=\sum(x_i-\bar x)(y_i-\bar y)$,\ \ $S_{yy}=\sum(y_i-\bar y)^2$.
+\item $\hat\beta_1=\dfrac{S_{xy}}{S_{xx}}$,\ \ $\hat\beta_0=\bar y-\hat\beta_1\bar x$,\ \ $\hat y=\hat\beta_0+\hat\beta_1x$.
+\item $s_\varepsilon^2=\dfrac{SSE}{n-2}=\dfrac{\sum(y_i-\hat y_i)^2}{n-2}$\ (= MSE);\ \ $SE(\hat\beta_1)=\dfrac{s_\varepsilon}{\sqrt{S_{xx}}}$,\\
+$SE(\hat\beta_0)=s_\varepsilon\sqrt{\dfrac1n+\dfrac{\bar x^2}{S_{xx}}}$.
+\item Test $H_0:\beta_1=0$: \ $t=\dfrac{\hat\beta_1}{SE(\hat\beta_1)}$,\ $df=n-2$.\quad
+CI: $\hat\beta_1\pm t_{\alpha/2,n-2}\,SE(\hat\beta_1)$.
+\item CI for $E(y\mid x_{n+1})$: \ $\hat y_{n+1}\pm t_{\alpha/2,n-2}\,s_\varepsilon\sqrt{\dfrac1n+\dfrac{(x_{n+1}-\bar x)^2}{S_{xx}}}$.
+\item PI for a new $y_{n+1}$: \ $\hat y_{n+1}\pm t_{\alpha/2,n-2}\,s_\varepsilon\sqrt{1+\dfrac1n+\dfrac{(x_{n+1}-\bar x)^2}{S_{xx}}}$.
+\item ANOVA: $SST=SSR+SSE$,\ \ $F=\dfrac{MSR}{MSE}=\dfrac{SSR/1}{SSE/(n-2)}$\ \ ($F=t^2$).
+\item $R^2=\dfrac{SSR}{SST}=1-\dfrac{SSE}{SST}$;\ \ $r=\dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}$,\ \ $R^2=r^2$, $-1\le r\le1$.
+\item Assumptions: linearity, independence, constant variance, normality of errors; check with residuals-vs-fitted and normal probability plots. Avoid extrapolation.
+\end{itemize}
+\end{multicols}
+\end{document}
